@@ -1,99 +1,175 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#fff0f5">
-<title>A Birthday Surprise for Latikaa 💗</title>
-<style>
-:root{--pink:#ff709f;--deep:#803653;--cream:#fffaf7;--lav:#f0e8ff}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;color:var(--deep);background:radial-gradient(circle at 8% 12%,#ffe0eb 0 9%,transparent 30%),radial-gradient(circle at 92% 18%,#e8e0ff 0 8%,transparent 28%),linear-gradient(135deg,#fffaf5,#fff0f6 55%,#f3efff);overflow-x:hidden}
-main{width:min(740px,92vw);margin:0 auto;padding:28px 0 54px;text-align:center}
-.card{background:#ffffffdf;border:1px solid #fff;box-shadow:0 18px 55px #a64c721c;border-radius:30px;padding:clamp(22px,5vw,46px);backdrop-filter:blur(8px)}
-.tag{display:inline-block;background:#ffe1eb;color:#a33d68;border-radius:99px;padding:8px 14px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;font-weight:800}
-h1{font-size:clamp(2.15rem,8vw,4.3rem);line-height:1.03;margin:18px 0 12px;color:#8b3c60}
-p{line-height:1.7}.subtitle{font-size:1.05rem;max-width:500px;margin:0 auto 22px;color:#80536a}
-.hero{font-size:3.6rem;margin-top:12px;animation:float 2.4s ease-in-out infinite}
-button{border:0;border-radius:15px;padding:13px 20px;font:inherit;font-weight:800;cursor:pointer;transition:transform .18s,filter .18s}
-button:hover{transform:translateY(-2px);filter:brightness(1.02)}
-button:focus-visible{outline:3px solid #b88bff;outline-offset:3px}
-.primary{background:linear-gradient(135deg,#ff7ca7,#ed6092);color:white;box-shadow:0 8px 18px #ed609244}
-.soft{background:#f2eaff;color:#704c91}
-.question{font-size:clamp(1.2rem,4vw,1.65rem);font-weight:800;margin:25px 0 18px}
-.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-#surprise{display:none;margin-top:28px;padding:23px;border-radius:22px;background:linear-gradient(135deg,#fff0f5,#f5efff);animation:pop .45s ease}
-#surprise h2{margin:0 0 8px;font-size:clamp(1.6rem,5vw,2.2rem)}
-.bigheart{font-size:3.1rem;animation:beat 1.2s infinite}
-.signature{font-family:Georgia,serif;font-style:italic;font-size:1.2rem;color:#a14f75}
-.footer{font-size:.85rem;color:#9a7185;margin-top:22px}
-.confetti{position:fixed;top:-24px;pointer-events:none;z-index:5;animation:fall linear forwards}
-@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
-@keyframes beat{50%{transform:scale(1.13)}}
-@keyframes float{50%{transform:translateY(-8px)}}
-@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.9}}
-@media(max-width:440px){.card{border-radius:24px}.actions button{width:100%}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;animation-iteration-count:1!important}}
-</style>
-</head>
-<body>
-<main>
-  <div class="card">
-    <div class="tag">✦ a little surprise made just for you ✦</div>
-    <div class="hero" aria-hidden="true">💗🎀💗</div>
-    <h1>Hey, Latikaa Choudaryy!</h1>
-    <p class="subtitle">I made a tiny birthday surprise especially for you. But first, I have one very important question…</p>
-    <div class="question">Will you accept this little surprise? 🎁</div>
-    <div class="actions">
-      <button class="primary" id="yesBtn">YES, obviously! 💕</button>
-      <button class="soft" id="noBtn">Hmm… NO 🙈</button>
-    </div>
-    <section id="surprise" aria-live="polite">
-      <div class="bigheart" aria-hidden="true">🎉🎂🎈</div>
-      <h2>HAPPY BIRTHDAY, LATIKAA! 💖</h2>
-      <p>Wishing you a day filled with laughter, sweet surprises, your favourite treats, and moments that make you smile.</p>
-      <p>Thank you for being such a special friend. May this new year bring you beautiful memories, exciting adventures, confidence to chase your dreams, and all the happiness you deserve.</p>
-      <p><strong>Keep being your wonderful self. I'm lucky to have you as my best friend! 🌷</strong></p>
-      <div class="signature">Lots of love & friendship ♡</div>
-      <p><button class="soft" id="againBtn">Replay the surprise ↻</button></p>
-    </section>
-    <p class="footer">Made with friendship, hugs & a little bit of magic ✨</p>
-  </div>
-</main>
-<script>
-const $=id=>document.getElementById(id);
-function confetti(){
-  const pieces=['💗','✨','🎉','🌸','⭐','🎀'];
-  for(let i=0;i<42;i++){
-    const el=document.createElement('span');
-    el.className='confetti';el.textContent=pieces[Math.floor(Math.random()*pieces.length)];
-    el.style.left=Math.random()*100+'vw';
-    el.style.animationDuration=(2.4+Math.random()*2.6)+'s';
-    el.style.fontSize=(14+Math.random()*17)+'px';
-    document.body.appendChild(el);setTimeout(()=>el.remove(),5200);
-  }
-}
-$('yesBtn').addEventListener('click',()=>{
-  $('surprise').style.display='block';
-  $('surprise').scrollIntoView({behavior:'smooth',block:'nearest'});
-  confetti();
-});
-let noCount=0;
-const noMessages=[
-  'Are you sure? There are virtual cupcakes! 🧁',
-  'One tiny YES? Pretty please? 🥺',
-  'I made this with friendship-powered magic! ✨',
-  'Okay, last chance… your surprise is waiting! 💗'
-];
-$('noBtn').addEventListener('click',()=>{
-  $('noBtn').textContent=noMessages[Math.min(noCount,noMessages.length-1)];
-  noCount++;
-});
-$('againBtn').addEventListener('click',()=>{
-  $('surprise').style.display='none';noCount=0;
-  $('noBtn').textContent='Hmm… NO 🙈';
-  window.scrollTo({top:0,behavior:'smooth'});
-});
-</script>
-</body>
-</html>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#fdf6f3">
+    <title>Happy Birthday Latikaa Choudaryy! 🎂✨</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --cream-paper: #fdf8f4;
+            --ivory-card: rgba(255, 251, 248, 0.86);
+            --blush-light: #fae1e7;
+            --blush-mid: #e6a8b8;
+            --rose-wave: #c97b90;
+            --rose-deep: #9e4b63;
+            --berry-ink: #592c3c;
+            --lavender-soft: #f2eafb;
+            --lavender-accent: #b794e6;
+            --shadow-soft: 0 20px 50px rgba(158, 75, 99, 0.14), 0 6px 18px rgba(183, 148, 230, 0.10);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100dvh;
+            width: 100%;
+            overflow-x: hidden;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--berry-ink);
+            background-color: var(--cream-paper);
+        }
+
+        .aesthetic-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background-color: #fdf7f2;
+            background-image:
+                linear-gradient(to right, rgba(201, 123, 144, 0.11) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(201, 123, 144, 0.11) 1px, transparent 1px),
+                radial-gradient(circle at 50% 20%, rgba(255, 240, 245, 0.8), rgba(245, 235, 252, 0.55));
+            background-size: 28px 28px, 28px 28px, 100% 100%;
+        }
+
+        .wave-svg {
+            position: fixed;
+            top: 0;
+            height: 100%;
+            width: clamp(68px, 16vw, 240px);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .wave-left {
+            left: 0;
+        }
+
+        .wave-right {
+            right: 0;
+            transform: scaleX(-1);
+        }
+
+        .corner-floral {
+            position: fixed;
+            z-index: 2;
+            pointer-events: none;
+            opacity: 0.92;
+            filter: drop-shadow(0 6px 14px rgba(158, 75, 99, 0.15));
+        }
+
+        .floral-br {
+            bottom: -6px;
+            right: -6px;
+            width: clamp(115px, 22vw, 185px);
+        }
+
+        .floral-tl {
+            top: -8px;
+            left: -8px;
+            width: clamp(95px, 18vw, 150px);
+            transform: rotate(180deg);
+        }
+
+        #floating-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .floating-particle {
+            position: absolute;
+            bottom: -40px;
+            opacity: 0;
+            animation: floatUp linear infinite;
+            user-select: none;
+        }
+
+        .pearl-orb {
+            display: inline-block;
+            border-radius: 50%;
+            background: radial-gradient(circle at 32% 30%, #ffffff 0%, #fceef3 55%, #e6b8c7 100%);
+            box-shadow: 0 2px 8px rgba(158, 75, 99, 0.22);
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg) scale(0.85);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.85;
+            }
+            50% {
+                transform: translateY(-52vh) translateX(12px) rotate(180deg) scale(1);
+            }
+            85% {
+                opacity: 0.75;
+            }
+            100% {
+                transform: translateY(-112vh) translateX(-10px) rotate(360deg) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        .font-script {
+            font-family: 'Pinyon Script', cursive;
+        }
+
+        .font-serif-elegant {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        .app-shell {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 540px;
+            min-height: 100dvh;
+            margin: 0 auto;
+            padding: 0.85rem 1rem 1rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .top-bar {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.45rem;
+            padding: 0.25rem 0.1rem 0.65rem;
+            flex-wrap: wrap;
+        }
+
+        .pill-badge {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--rose-deep);
+            background:
